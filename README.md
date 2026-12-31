@@ -4,6 +4,8 @@ I measure what LLM inference actually costs, down to the GPU.
 
 **Try it:** [Which GPU is cheapest at your answer time?](https://qaisermehdi3-coder.github.io/qvunex/)
 
+**New: [a router](https://github.com/qaisermehdi3-coder/qvunex/blob/main/ROUTER.md)** that sends each LLM request to the cheapest backend still meeting your latency target, and never counts an unknown cost as zero. Tested live on 31 Dec 2026 with an own vLLM server plus Gemini, including streaming and failover.
+
 - **Merged in Spheron's GPU benchmarks, [#6](https://github.com/spheronai/gpu-benchmarks/pull/6)**: my issue showed a repeated prompt reads 12-14% faster than real traffic on their RTX 4090 numbers (prefix cache). They replicated it on their own GPU and merged the method into their tool, with credit.
 - **[GPU benchmark claims, checked](https://github.com/qaisermehdi3-coder/qvunex/blob/main/BENCHMARK-CHECKS.md)**: 7 published GPU benchmark claims from clouds and hosts, re-measured or re-computed, each with its limits. After my report, packet.ai removed speed and cost tables it could not trace to a benchmark run.
 - **[io.net benchmark re-run](https://github.com/qaisermehdi3-coder/qvunex/tree/main/benchmarks/data/iog-4090-2026-12-24)**: same RTX 4090, same settings, only a longer run: +47% requests per second. In their 200-prompt sample, one long answer took 71% of the run.
